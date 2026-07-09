@@ -1,0 +1,40 @@
+<resources xmlns:tools="http://schemas.android.com/tools">
+    <!-- Base application theme. -->
+    <style name="Base.Theme.Kstylenest" parent="Theme.Material3.DayNight.NoActionBar">
+        <!-- Main background and surface colors -->
+        <item name="android:windowBackground">@color/jungle_green</item>
+        <item name="colorSurface">@color/jungle_green</item>
+        <item name="colorSurfaceVariant">@color/jungle_green_dark</item>
+
+        <!-- Primary branding colors (Buttons, Toggles, etc. use Primary) -->
+        <item name="colorPrimary">@color/white</item>
+        <item name="colorOnPrimary">@color/jungle_green</item>
+        <item name="colorPrimaryContainer">@color/white</item>
+        <item name="colorOnPrimaryContainer">@color/jungle_green</item>
+
+        <!-- Global Text Colors -->
+        <item name="android:textColor">@color/white</item>
+        <item name="android:textColorPrimary">@color/white</item>
+        <item name="android:textColorSecondary">#E0E0E0</item>
+        <item name="android:textColorHint">#B3FFFFFF</item>
+        <item name="android:editTextColor">@color/white</item>
+
+        <item name="colorOnSurface">@color/white</item>
+        <item name="colorOnSurfaceVariant">@color/white</item>
+        <item name="colorOutline">@color/white</item>
+
+        <!-- Status and Navigation Bars -->
+        <item name="android:statusBarColor">@color/jungle_green_dark</item>
+        <item name="android:navigationBarColor">@color/jungle_green</item>
+
+        <!-- SearchView and Input Styling -->
+        <item name="searchViewStyle">@style/CustomSearchView</item>
+    </style>
+
+    <style name="CustomSearchView" parent="Widget.AppCompat.SearchView">
+        <item name="android:textColorPrimary">@color/white</item>
+        <item name="android:textColorHint">#B3FFFFFF</item>
+    </style>
+
+    <style name="Theme.Kstylenest" parent="Base.Theme.Kstylenest" />
+</resources>

@@ -1,0 +1,12 @@
+<resources>
+    <string name="app_name">KstyleNest</string>
+    <string name="view_cart">View Cart</string>
+    <string name="add_to_cart">Add to Cart</string>
+    <string name="product_added">Added to cart!</string>
+    <string name="cart_placeholder">Cart feature coming soon!</string>
+    <string name="category_all">All</string>
+    <string name="category_men">Men</string>
+    <string name="category_women">Women</string>
+    <string name="category_kids">Kids</string>
+    <string name="category_shoes">Shoes</string>
+</resources>
