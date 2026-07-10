@@ -5,7 +5,7 @@ import java.util.List;
 
 public class CartManager {
     private static CartManager instance;
-    private final List<Product> cartItems;
+    private final List<CartItem> cartItems;
     private OnCartChangedListener listener;
 
     public interface OnCartChangedListener {
@@ -28,13 +28,33 @@ public class CartManager {
     }
 
     public void addProduct(Product product) {
-        cartItems.add(product);
+        for (CartItem item : cartItems) {
+            if (item.getProduct().getId().equals(product.getId())) {
+                item.incrementQuantity();
+                notifyListener();
+                return;
+            }
+        }
+        cartItems.add(new CartItem(product, 1));
         notifyListener();
     }
 
     public void removeProduct(Product product) {
-        cartItems.remove(product);
+        cartItems.removeIf(item -> item.getProduct().getId().equals(product.getId()));
         notifyListener();
+    }
+
+    public void decrementProduct(Product product) {
+        for (CartItem item : cartItems) {
+            if (item.getProduct().getId().equals(product.getId())) {
+                item.decrementQuantity();
+                if (item.getQuantity() == 0) {
+                    cartItems.remove(item);
+                }
+                notifyListener();
+                return;
+            }
+        }
     }
 
     public void removeProductAt(int position) {
@@ -46,22 +66,26 @@ public class CartManager {
 
     private void notifyListener() {
         if (listener != null) {
-            listener.onCartChanged(cartItems.size());
+            listener.onCartChanged(getCartCount());
         }
     }
 
-    public List<Product> getCartItems() {
+    public List<CartItem> getCartItems() {
         return cartItems;
     }
 
     public int getCartCount() {
-        return cartItems.size();
+        int count = 0;
+        for (CartItem item : cartItems) {
+            count += item.getQuantity();
+        }
+        return count;
     }
 
     public double getTotalPrice() {
         double total = 0;
-        for (Product item : cartItems) {
-            total += item.getPrice();
+        for (CartItem item : cartItems) {
+            total += item.getTotalPrice();
         }
         return total;
     }

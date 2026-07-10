@@ -1,9 +1,9 @@
 package com.example.kstylenest;
 
+import android.content.Intent;
 import android.os.Bundle;
 import android.view.MenuItem;
 import android.view.View;
-import android.widget.Toast;
 import androidx.activity.EdgeToEdge;
 import androidx.annotation.NonNull;
 import androidx.appcompat.app.AppCompatActivity;
@@ -42,12 +42,14 @@ public class CartActivity extends AppCompatActivity implements CartAdapter.OnCar
 
         binding.checkoutButton.setOnClickListener(v -> {
             if (CartManager.getInstance().getCartCount() > 0) {
-                Toast.makeText(this, "Order placed successfully! Total: " + 
-                    String.format(Locale.getDefault(), "$%.2f", CartManager.getInstance().getTotalPrice()), 
-                    Toast.LENGTH_LONG).show();
-                CartManager.getInstance().clearCart();
-                finish();
+                // Navigate to modernized CheckoutActivity
+                startActivity(new Intent(this, CheckoutActivity.class));
             }
+        });
+
+        binding.startShoppingButton.setOnClickListener(v -> {
+            // Close cart and go back to home
+            finish();
         });
     }
 
@@ -69,7 +71,7 @@ public class CartActivity extends AppCompatActivity implements CartAdapter.OnCar
             binding.bottomBar.setVisibility(View.VISIBLE);
             
             double total = CartManager.getInstance().getTotalPrice();
-            binding.totalPriceText.setText(String.format(Locale.getDefault(), "$%.2f", total));
+            binding.totalPriceText.setText(String.format(Locale.getDefault(), "Ksh. %,.0f", total));
         }
     }
 

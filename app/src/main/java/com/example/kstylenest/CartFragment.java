@@ -1,10 +1,10 @@
 package com.example.kstylenest;
 
+import android.content.Intent;
 import android.os.Bundle;
 import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
-import android.widget.Toast;
 import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
 import androidx.fragment.app.Fragment;
@@ -33,11 +33,16 @@ public class CartFragment extends Fragment implements CartAdapter.OnCartChangedL
 
         binding.checkoutButton.setOnClickListener(v -> {
             if (CartManager.getInstance().getCartCount() > 0) {
-                Toast.makeText(getContext(), "Order placed successfully! Total: " + 
-                    String.format(Locale.getDefault(), "$%.2f", CartManager.getInstance().getTotalPrice()), 
-                    Toast.LENGTH_LONG).show();
-                CartManager.getInstance().clearCart();
-                updateUI();
+                // Navigate to CheckoutActivity for payment and credentials
+                startActivity(new Intent(requireContext(), CheckoutActivity.class));
+            }
+        });
+
+        binding.startShoppingButton.setOnClickListener(v -> {
+            if (getActivity() instanceof MainActivity) {
+                ((MainActivity) getActivity()).loadFragment(new HomeFragment());
+                // Also update the bottom navigation selection
+                ((MainActivity) getActivity()).findViewById(R.id.nav_home).performClick();
             }
         });
     }
@@ -60,13 +65,23 @@ public class CartFragment extends Fragment implements CartAdapter.OnCartChangedL
             binding.bottomBar.setVisibility(View.VISIBLE);
             
             double total = CartManager.getInstance().getTotalPrice();
-            binding.totalPriceText.setText(String.format(Locale.getDefault(), "$%.2f", total));
+            binding.totalPriceText.setText(String.format(Locale.getDefault(), "Ksh. %,.0f", total));
         }
     }
 
     @Override
     public void onCartChanged() {
         updateUI();
+    }
+
+    @Override
+    public void onResume() {
+        super.onResume();
+        // Refresh UI in case cart was cleared in CheckoutActivity
+        updateUI();
+        if (adapter != null) {
+            adapter.notifyDataSetChanged();
+        }
     }
 
     @Override

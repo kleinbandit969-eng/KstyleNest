@@ -1,102 +1,253 @@
 <?xml version="1.0" encoding="utf-8"?>
 <androidx.coordinatorlayout.widget.CoordinatorLayout xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
     android:background="@color/background">
 
     <androidx.core.widget.NestedScrollView
         android:layout_width="match_parent"
-        android:layout_height="match_parent">
+        android:layout_height="match_parent"
+        android:fillViewport="true">
 
         <LinearLayout
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:gravity="center_horizontal"
-            android:orientation="vertical"
-            android:padding="24dp">
+            android:orientation="vertical">
 
-            <com.google.android.material.imageview.ShapeableImageView
-                android:id="@+id/profileImage"
-                android:layout_width="120dp"
-                android:layout_height="120dp"
-                android:layout_marginTop="32dp"
-                android:padding="4dp"
-                android:src="@android:drawable/sym_def_app_icon"
-                app:shapeAppearanceOverlay="@style/ShapeAppearance.Material3.Corner.Full"
-                app:strokeColor="@color/white"
-                app:strokeWidth="2dp" />
-
-            <TextView
-                android:id="@+id/profileName"
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:layout_marginTop="16dp"
-                android:text="Kstyle User"
-                android:textAppearance="?attr/textAppearanceHeadlineSmall"
-                android:textColor="@color/white"
-                android:textStyle="bold" />
-
-            <TextView
-                android:id="@+id/profileEmail"
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:text="hello@kstylenest.com"
-                android:textAppearance="?attr/textAppearanceBodyLarge"
-                android:textColor="@color/white"
-                android:alpha="0.8" />
-
-            <com.google.android.material.button.MaterialButton
-                android:id="@+id/editProfileButton"
+            <!-- Header Section -->
+            <com.google.android.material.card.MaterialCardView
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:layout_marginTop="40dp"
-                android:padding="12dp"
-                android:text="Edit Profile"
-                android:textColor="@color/jungle_green"
-                app:backgroundTint="@color/white"
-                app:cornerRadius="12dp"
-                app:icon="@android:drawable/ic_menu_edit"
-                app:iconTint="@color/jungle_green" />
+                app:cardBackgroundColor="@color/jungle_green_dark"
+                app:cardCornerRadius="0dp"
+                app:cardElevation="4dp"
+                app:shapeAppearanceOverlay="@style/ShapeAppearance.Material3.Corner.None">
 
-            <com.google.android.material.button.MaterialButton
-                android:id="@+id/myOrdersButton"
-                style="@style/Widget.Material3.Button.OutlinedButton"
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:gravity="center"
+                    android:orientation="vertical"
+                    android:padding="32dp">
+
+                    <com.google.android.material.imageview.ShapeableImageView
+                        android:id="@+id/profileImage"
+                        android:layout_width="100dp"
+                        android:layout_height="100dp"
+                        android:padding="2dp"
+                        android:scaleType="centerCrop"
+                        android:src="@drawable/t1"
+                        app:shapeAppearanceOverlay="@style/ShapeAppearance.Material3.Corner.Full"
+                        app:strokeColor="@color/accent_gold"
+                        app:strokeWidth="3dp" />
+
+                    <TextView
+                        android:id="@+id/profileName"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="16dp"
+                        android:text="Jane Doe"
+                        android:textAppearance="?attr/textAppearanceHeadlineSmall"
+                        android:textColor="@color/white"
+                        android:textStyle="bold" />
+
+                    <TextView
+                        android:id="@+id/profileEmail"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="jane.doe@example.com"
+                        android:textAppearance="?attr/textAppearanceBodyMedium"
+                        android:textColor="@color/white_alpha_70" />
+
+                    <com.google.android.material.button.MaterialButton
+                        android:id="@+id/editProfileButton"
+                        style="@style/Widget.Material3.Button.TextButton"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="8dp"
+                        android:text="Edit Profile"
+                        android:textColor="@color/accent_gold"
+                        app:icon="@android:drawable/ic_menu_edit"
+                        app:iconTint="@color/accent_gold" />
+                </LinearLayout>
+            </com.google.android.material.card.MaterialCardView>
+
+            <!-- Stats Row -->
+            <LinearLayout
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:layout_marginTop="12dp"
-                android:padding="12dp"
-                android:text="My Orders"
-                android:textColor="@color/white"
-                app:strokeColor="@color/white"
-                app:cornerRadius="12dp"
-                app:icon="@android:drawable/ic_menu_agenda"
-                app:iconTint="@color/white" />
+                android:layout_margin="16dp"
+                android:baselineAligned="false"
+                android:orientation="horizontal">
 
-            <com.google.android.material.button.MaterialButton
-                android:id="@+id/settingsButton"
-                style="@style/Widget.Material3.Button.OutlinedButton"
+                <com.google.android.material.card.MaterialCardView
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_marginEnd="8dp"
+                    android:layout_weight="1"
+                    app:cardBackgroundColor="@color/jungle_green_dark"
+                    app:cardCornerRadius="16dp"
+                    app:cardElevation="2dp">
+
+                    <LinearLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:gravity="center"
+                        android:orientation="vertical"
+                        android:padding="16dp">
+                        <TextView
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:text="12"
+                            android:textAppearance="?attr/textAppearanceTitleLarge"
+                            android:textColor="@color/accent_gold"
+                            android:textStyle="bold" />
+                        <TextView
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:text="Orders"
+                            android:textAppearance="?attr/textAppearanceLabelLarge"
+                            android:textColor="@color/white_alpha_70" />
+                    </LinearLayout>
+                </com.google.android.material.card.MaterialCardView>
+
+                <com.google.android.material.card.MaterialCardView
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_marginStart="8dp"
+                    android:layout_weight="1"
+                    app:cardBackgroundColor="@color/jungle_green_dark"
+                    app:cardCornerRadius="16dp"
+                    app:cardElevation="2dp">
+
+                    <LinearLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:gravity="center"
+                        android:orientation="vertical"
+                        android:padding="16dp">
+                        <TextView
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:text="5"
+                            android:textAppearance="?attr/textAppearanceTitleLarge"
+                            android:textColor="@color/accent_gold"
+                            android:textStyle="bold" />
+                        <TextView
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:text="Reviews"
+                            android:textAppearance="?attr/textAppearanceLabelLarge"
+                            android:textColor="@color/white_alpha_70" />
+                    </LinearLayout>
+                </com.google.android.material.card.MaterialCardView>
+            </LinearLayout>
+
+            <!-- Menu Options -->
+            <com.google.android.material.card.MaterialCardView
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:layout_marginTop="12dp"
-                android:padding="12dp"
-                android:text="Settings"
-                android:textColor="@color/white"
-                app:strokeColor="@color/white"
-                app:cornerRadius="12dp"
-                app:icon="@android:drawable/ic_menu_preferences"
-                app:iconTint="@color/white" />
+                android:layout_marginHorizontal="16dp"
+                android:layout_marginBottom="16dp"
+                app:cardBackgroundColor="@color/jungle_green_dark"
+                app:cardCornerRadius="20dp"
+                app:cardElevation="2dp">
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="vertical"
+                    android:padding="8dp">
+
+                    <com.google.android.material.button.MaterialButton
+                        android:id="@+id/myOrdersButton"
+                        style="@style/Widget.Material3.Button.TextButton"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:gravity="start|center_vertical"
+                        android:padding="16dp"
+                        android:text="My Orders"
+                        android:textColor="@color/white"
+                        app:icon="@android:drawable/ic_menu_agenda"
+                        app:iconPadding="16dp"
+                        app:iconTint="@color/accent_gold" />
+
+                    <View
+                        android:layout_width="match_parent"
+                        android:layout_height="1dp"
+                        android:layout_marginHorizontal="16dp"
+                        android:background="@color/white_alpha_30" />
+
+                    <com.google.android.material.button.MaterialButton
+                        android:id="@+id/wishlistButton"
+                        style="@style/Widget.Material3.Button.TextButton"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:gravity="start|center_vertical"
+                        android:padding="16dp"
+                        android:text="My Wishlist"
+                        android:textColor="@color/white"
+                        app:icon="@android:drawable/btn_star_big_on"
+                        app:iconPadding="16dp"
+                        app:iconTint="@color/accent_gold" />
+
+                    <View
+                        android:layout_width="match_parent"
+                        android:layout_height="1dp"
+                        android:layout_marginHorizontal="16dp"
+                        android:background="@color/white_alpha_30" />
+
+                    <com.google.android.material.button.MaterialButton
+                        android:id="@+id/addressButton"
+                        style="@style/Widget.Material3.Button.TextButton"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:gravity="start|center_vertical"
+                        android:padding="16dp"
+                        android:text="Shipping Addresses"
+                        android:textColor="@color/white"
+                        app:icon="@android:drawable/ic_menu_directions"
+                        app:iconPadding="16dp"
+                        app:iconTint="@color/accent_gold" />
+
+                    <View
+                        android:layout_width="match_parent"
+                        android:layout_height="1dp"
+                        android:layout_marginHorizontal="16dp"
+                        android:background="@color/white_alpha_30" />
+
+                    <com.google.android.material.button.MaterialButton
+                        android:id="@+id/settingsButton"
+                        style="@style/Widget.Material3.Button.TextButton"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:gravity="start|center_vertical"
+                        android:padding="16dp"
+                        android:text="Account Settings"
+                        android:textColor="@color/white"
+                        app:icon="@android:drawable/ic_menu_preferences"
+                        app:iconPadding="16dp"
+                        app:iconTint="@color/accent_gold" />
+                </LinearLayout>
+            </com.google.android.material.card.MaterialCardView>
 
             <com.google.android.material.button.MaterialButton
                 android:id="@+id/logoutButton"
-                style="@style/Widget.Material3.Button.TextButton"
+                style="@style/Widget.Material3.Button.TonalButton"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:layout_marginTop="32dp"
-                android:text="Logout"
-                android:textColor="#FFCCCC"
+                android:layout_marginHorizontal="16dp"
+                android:layout_marginBottom="32dp"
+                android:padding="16dp"
+                android:text="Log Out"
+                android:textColor="@color/jungle_green_dark"
+                app:backgroundTint="@color/accent_gold"
+                app:cornerRadius="20dp"
                 app:icon="@android:drawable/ic_lock_power_off"
-                app:iconTint="#FFCCCC" />
+                app:iconGravity="textStart"
+                app:iconTint="@color/jungle_green_dark" />
 
         </LinearLayout>
     </androidx.core.widget.NestedScrollView>

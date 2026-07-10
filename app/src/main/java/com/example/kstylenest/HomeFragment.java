@@ -17,12 +17,29 @@ import java.util.Locale;
 
 public class HomeFragment extends Fragment {
 
+    private static final String ARG_CATEGORY = "category";
     private FragmentHomeBinding binding;
     private ProductAdapter adapter;
     private List<Product> allProducts;
     private List<Product> displayedProducts;
     private String currentCategory = "All";
     private String currentQuery = "";
+
+    public static HomeFragment newInstance(String category) {
+        HomeFragment fragment = new HomeFragment();
+        Bundle args = new Bundle();
+        args.putString(ARG_CATEGORY, category);
+        fragment.setArguments(args);
+        return fragment;
+    }
+
+    @Override
+    public void onCreate(@Nullable Bundle savedInstanceState) {
+        super.onCreate(savedInstanceState);
+        if (getArguments() != null) {
+            currentCategory = getArguments().getString(ARG_CATEGORY, "All");
+        }
+    }
 
     @Nullable
     @Override
@@ -39,6 +56,20 @@ public class HomeFragment extends Fragment {
         loadProducts();
         setupSearch();
         setupCategoryFilters();
+        
+        // Apply initial category if coming from CategoriesFragment
+        if (!currentCategory.equals("All")) {
+            for (int i = 0; i < binding.categoryChipGroup.getChildCount(); i++) {
+                View child = binding.categoryChipGroup.getChildAt(i);
+                if (child instanceof Chip) {
+                    Chip chip = (Chip) child;
+                    if (chip.getText().toString().equalsIgnoreCase(currentCategory)) {
+                        chip.setChecked(true);
+                        break;
+                    }
+                }
+            }
+        }
     }
 
     private void setupRecyclerView() {
@@ -101,7 +132,7 @@ public class HomeFragment extends Fragment {
         allProducts.addAll(ProductRepository.getInstance().getAllProducts());
         displayedProducts.clear();
         displayedProducts.addAll(allProducts);
-        adapter.notifyDataSetChanged();
+        applyFilters(); // Apply filters in case a category was passed in
     }
 
     @Override

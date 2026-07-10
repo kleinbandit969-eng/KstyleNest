@@ -9,4 +9,26 @@
     <string name="category_women">Women</string>
     <string name="category_kids">Kids</string>
     <string name="category_shoes">Shoes</string>
+
+    <!-- Cart Strings -->
+    <string name="cart_title">Your Shopping Cart</string>
+    <string name="cart_empty_title">Your cart is empty</string>
+    <string name="cart_empty_message">Looks like you haven\'t added anything yet.</string>
+    <string name="start_shopping">Start Shopping</string>
+    <string name="cart_total_label">Total</string>
+    <string name="checkout">Checkout</string>
+
+    <!-- Profile Strings -->
+    <string name="profile_name_placeholder">Jane Doe</string>
+    <string name="profile_email_placeholder">jane.doe@example.com</string>
+    <string name="profile_edit">Edit Profile</string>
+    <string name="profile_orders">My Orders</string>
+    <string name="profile_wishlist">My Wishlist</string>
+    <string name="profile_addresses">Shipping Addresses</string>
+    <string name="profile_settings">Account Settings</string>
+    <string name="profile_logout">Log Out</string>
+    <string name="profile_orders_count">12</string>
+    <string name="profile_reviews_count">5</string>
+    <string name="profile_orders_label">Orders</string>
+    <string name="profile_reviews_label">Reviews</string>
 </resources>

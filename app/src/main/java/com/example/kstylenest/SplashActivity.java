@@ -15,14 +15,13 @@ public class SplashActivity extends AppCompatActivity {
         EdgeToEdge.enable(this);
         setContentView(R.layout.activity_splash);
 
-        // Delay for 2 seconds then go to MainActivity
         new Handler(Looper.getMainLooper()).postDelayed(() -> {
-            startActivity(intentWith(MainActivity.class));
+            if (UserManager.getInstance(this).isLoggedIn()) {
+                startActivity(new Intent(this, MainActivity.class));
+            } else {
+                startActivity(new Intent(this, LoginActivity.class));
+            }
             finish();
         }, 2000);
-    }
-
-    private Intent intentWith(Class<?> activityClass) {
-        return new Intent(this, activityClass);
     }
 }

@@ -30,13 +30,29 @@ public class ProductAdapter extends RecyclerView.Adapter<ProductAdapter.ProductV
     public void onBindViewHolder(@NonNull ProductViewHolder holder, int position) {
         Product product = productList.get(position);
         holder.binding.productName.setText(product.getName());
-        holder.binding.productDescription.setText(product.getDescription());
-        holder.binding.productPrice.setText(String.format(Locale.getDefault(), "$%.2f", product.getPrice()));
+        holder.binding.productPrice.setText(String.format(Locale.getDefault(), "Ksh. %,.0f", product.getPrice()));
+
+        // Check if imageUrl is a resource ID or a URL
+        Object imageSource = product.getImageUrl();
+        try {
+            imageSource = Integer.parseInt(product.getImageUrl());
+        } catch (NumberFormatException ignored) {
+            // It's a URL string
+        }
 
         Glide.with(holder.itemView.getContext())
-                .load(product.getImageUrl())
+                .load(imageSource)
                 .placeholder(R.color.jungle_green_dark)
                 .into(holder.binding.productImage);
+
+        // Wishlist Toggle
+        updateWishlistIcon(holder, product);
+        holder.binding.wishlistButton.setOnClickListener(v -> {
+            WishlistManager.getInstance().toggleWishlist(product);
+            updateWishlistIcon(holder, product);
+            String message = WishlistManager.getInstance().isInWishlist(product) ? "Added to wishlist" : "Removed from wishlist";
+            Toast.makeText(v.getContext(), message, Toast.LENGTH_SHORT).show();
+        });
 
         holder.itemView.setOnClickListener(v -> {
             Intent intent = new Intent(v.getContext(), ProductDetailActivity.class);
@@ -48,6 +64,13 @@ public class ProductAdapter extends RecyclerView.Adapter<ProductAdapter.ProductV
             CartManager.getInstance().addProduct(product);
             Toast.makeText(v.getContext(), product.getName() + " added to cart!", Toast.LENGTH_SHORT).show();
         });
+    }
+
+    private void updateWishlistIcon(ProductViewHolder holder, Product product) {
+        boolean isInWishlist = WishlistManager.getInstance().isInWishlist(product);
+        holder.binding.wishlistButton.setImageResource(
+            isInWishlist ? android.R.drawable.btn_star_big_on : android.R.drawable.btn_star_big_off
+        );
     }
 
     @Override

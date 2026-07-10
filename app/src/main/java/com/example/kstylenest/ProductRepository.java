@@ -20,21 +20,32 @@ public class ProductRepository {
     }
 
     private void loadSampleData() {
-        // Men's Category
-        products.add(new Product("1", "Men's Classic White Tee", "Minimalist 100% organic cotton tee for men.", 25.00, "https://images.unsplash.com/photo-1521572267360-ee0c2909d518?w=800", "Men"));
-        products.add(new Product("2", "Men's Urban Denim Jacket", "Distressed denim for a rugged look.", 85.00, "https://images.unsplash.com/photo-1523205771623-e0faa4d2813d?w=800", "Men"));
-        
-        // Women's Category
-        products.add(new Product("3", "Women's Floral Breeze Dress", "Perfect for sunny afternoons.", 45.00, "https://images.unsplash.com/photo-1572804013309-59a88b7e92f1?w=800", "Women"));
-        products.add(new Product("4", "Women's Midnight Slim Jeans", "Premium stretch denim in deep indigo.", 65.00, "https://images.unsplash.com/photo-1542272604-787c3835535d?w=800", "Women"));
-        
-        // Kids' Category
-        products.add(new Product("5", "Kids' Cloud Grey Hoodie", "Ultra-soft fleece for maximum comfort.", 35.00, "https://images.unsplash.com/photo-1556821840-3a63f95609a7?w=800", "Kids"));
-        products.add(new Product("6", "Kids' Playful Trousers", "Durable and flexible for active kids.", 30.00, "https://images.unsplash.com/photo-1594633312681-425c7b97ccd1?w=800", "Kids"));
-        
-        // Shoes Category
-        products.add(new Product("7", "Men's Sport Sneakers", "High-performance sneakers for everyday use.", 90.00, "https://images.unsplash.com/photo-1542291026-7eec264c27ff?w=800", "Shoes"));
-        products.add(new Product("8", "Women's Leather Boots", "Elegant and sturdy leather boots.", 120.00, "https://images.unsplash.com/photo-1543163521-1bf539c55dd2?w=800", "Shoes"));
+        // Men's Category - Prices updated to Ksh (under 5000)
+        products.add(new Product("m1", "Men's Urban Tee", "Breathable cotton tee for everyday style.", 1500.00, String.valueOf(R.drawable.mt1), "Men"));
+        products.add(new Product("m2", "Men's Graphic Tee", "Premium fabric with modern print.", 1800.00, String.valueOf(R.drawable.mt2), "Men"));
+        products.add(new Product("m3", "Men's Essential Polo", "Classic fit for a smart-casual look.", 2500.00, String.valueOf(R.drawable.mt3), "Men"));
+        products.add(new Product("m4", "Men's Slim Chinos", "Flexible and stylish chinos for work or play.", 3500.00, String.valueOf(R.drawable.mb1), "Men"));
+        products.add(new Product("m5", "Men's Cargo Pants", "Durable design with multiple utility pockets.", 4200.00, String.valueOf(R.drawable.mb3), "Men"));
+
+        // Women's Category - Prices updated to Ksh (under 5000)
+        products.add(new Product("w1", "Women's Silk Blouse", "Elegant silk top for special occasions.", 2800.00, String.valueOf(R.drawable.lt1), "Women"));
+        products.add(new Product("w2", "Women's Summer Knit", "Lightweight knit perfect for layering.", 2200.00, String.valueOf(R.drawable.lt2), "Women"));
+        products.add(new Product("w3", "Women's Floral Gown", "Stunning floral pattern for a fresh look.", 4500.00, String.valueOf(R.drawable.d2), "Women"));
+        products.add(new Product("w4", "Women's Cocktail Dress", "Chic and sophisticated evening wear.", 4900.00, String.valueOf(R.drawable.d3), "Women"));
+        products.add(new Product("w5", "Women's Slim Fit Jeans", "Premium stretch denim in classic blue.", 3200.00, String.valueOf(R.drawable.lj1), "Women"));
+
+        // Kids' Category - Prices updated to Ksh (under 5000)
+        products.add(new Product("k1", "Kids' Comfy Hoodie", "Ultra-soft fleece to keep them warm.", 1200.00, String.valueOf(R.drawable.k1), "Kids"));
+        products.add(new Product("k2", "Kids' Playful Set", "Durable cotton set for active play.", 1500.00, String.valueOf(R.drawable.k3), "Kids"));
+        products.add(new Product("k3", "Kids' Denim Jacket", "Classic style for the little ones.", 2000.00, String.valueOf(R.drawable.k4), "Kids"));
+        products.add(new Product("k4", "Kids' Cotton PJs", "Soft and breathable for a good night's sleep.", 850.00, String.valueOf(R.drawable.k8), "Kids"));
+
+        // Shoes Category - Prices updated to Ksh (under 5000)
+        products.add(new Product("s1", "Men's Sport Runners", "Lightweight sneakers for maximum performance.", 3800.00, String.valueOf(R.drawable.ms2), "Shoes"));
+        products.add(new Product("s2", "Men's Leather Loafers", "Sophisticated leather shoes for formal events.", 4500.00, String.valueOf(R.drawable.ms3), "Shoes"));
+        products.add(new Product("s3", "Women's Classic Pumps", "Timeless elegance for any outfit.", 3500.00, String.valueOf(R.drawable.ws2), "Shoes"));
+        products.add(new Product("s4", "Women's Sporty Flats", "Comfortable flats for all-day walking.", 2500.00, String.valueOf(R.drawable.ws3), "Shoes"));
+        products.add(new Product("s5", "Women's Ankle Boots", "Stylish leather boots with a steady heel.", 4800.00, String.valueOf(R.drawable.ws4), "Shoes"));
     }
 
     public List<Product> getAllProducts() {
@@ -42,7 +53,7 @@ public class ProductRepository {
     }
 
     public List<Product> getProductsByCategory(String category) {
-        if (category.equalsIgnoreCase("All")) return getAllProducts();
+        if (category == null || category.equalsIgnoreCase("All")) return getAllProducts();
         List<Product> filtered = new ArrayList<>();
         for (Product p : products) {
             if (p.getCategory().equalsIgnoreCase(category)) {
